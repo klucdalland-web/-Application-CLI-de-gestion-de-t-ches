@@ -10,7 +10,7 @@ Application en ligne de commande de gestion de tâches écrite en **Dart pur** (
 
 ```bash
 git clone git@github.com:klucdalland-web/-Application-CLI-de-gestion-de-t-ches.git
-cd dart1
+cd -Application-CLI-de-gestion-de-t-ches
 dart pub get
 ```
 
@@ -86,4 +86,4 @@ lib/
 
 ## Licence
 
-MIT
+Voir [LICENSE](LICENSE).
