@@ -142,7 +142,7 @@ class CliRunner {
 Gestionnaire de tâches CLI
 
 Usage :
-  dart run bin/dart1.dart <commande> [options]
+  dart run bin/main.dart <commande> [options]
 
 Commandes :
   add <titre>     Ajouter une tâche
@@ -158,10 +158,10 @@ Commandes :
   help            Afficher cette aide
 
 Exemples :
-  dart run bin/dart1.dart add "Réviser Dart" --priority high --due 2026-07-20
-  dart run bin/dart1.dart add "Bug critique" --urgent --due 2026-07-14
-  dart run bin/dart1.dart list --sort date
-  dart run bin/dart1.dart complete task_123_1
+  dart run bin/main.dart add "Réviser Dart" --priority high --due 2026-07-20
+  dart run bin/main.dart add "Bug critique" --urgent --due 2026-07-14
+  dart run bin/main.dart list --sort date
+  dart run bin/main.dart complete task_123_1
 ''');
   }
 

@@ -17,7 +17,7 @@ dart pub get
 ## Lancer l'application
 
 ```bash
-dart run bin/dart1.dart help
+dart run bin/main.dart help
 ```
 
 Les tâches sont persistées dans `~/.dart1/tasks.json`.
@@ -45,12 +45,12 @@ Les tâches sont persistées dans `~/.dart1/tasks.json`.
 ### Exemples
 
 ```bash
-dart run bin/dart1.dart add "Réviser Dart" --priority high --due 2026-07-20
-dart run bin/dart1.dart add "Bug critique" --urgent --due 2026-07-14
-dart run bin/dart1.dart list
-dart run bin/dart1.dart list --sort date
-dart run bin/dart1.dart complete task_1234567890_1
-dart run bin/dart1.dart delete task_1234567890_1
+dart run bin/main.dart add "Réviser Dart" --priority high --due 2026-07-20
+dart run bin/main.dart add "Bug critique" --urgent --due 2026-07-14
+dart run bin/main.dart list
+dart run bin/main.dart list --sort date
+dart run bin/main.dart complete task_1234567890_1
+dart run bin/main.dart delete task_1234567890_1
 ```
 
 ## Lancer les tests
