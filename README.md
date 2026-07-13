@@ -1,0 +1,89 @@
+# Gestionnaire de tâches CLI — Dart
+
+Application en ligne de commande de gestion de tâches écrite en **Dart pur** (sans Flutter).
+
+## Prérequis
+
+- [Dart SDK](https://dart.dev/get-dart) >= 3.11
+
+## Installation
+
+```bash
+git clone https://github.com/VOTRE_UTILISATEUR/dart1.git
+cd dart1
+dart pub get
+```
+
+## Lancer l'application
+
+```bash
+dart run bin/dart1.dart help
+```
+
+Les tâches sont persistées dans `~/.dart1/tasks.json`.
+
+### Commandes
+
+| Commande | Description |
+|----------|-------------|
+| `add <titre>` | Ajouter une tâche |
+| `list` | Lister toutes les tâches |
+| `complete <id>` | Marquer une tâche comme terminée |
+| `delete <id>` | Supprimer une tâche |
+| `help` | Afficher l'aide |
+
+### Options
+
+**add**
+- `-p, --priority` : `low`, `medium`, `high` (défaut : `medium`)
+- `-d, --due` : date limite au format `AAAA-MM-JJ`
+- `-u, --urgent` : créer une [UrgentTask](lib/models/task.dart) (priorité haute forcée)
+
+**list**
+- `-s, --sort` : `priority` (défaut) ou `date`
+
+### Exemples
+
+```bash
+dart run bin/dart1.dart add "Réviser Dart" --priority high --due 2026-07-20
+dart run bin/dart1.dart add "Bug critique" --urgent --due 2026-07-14
+dart run bin/dart1.dart list
+dart run bin/dart1.dart list --sort date
+dart run bin/dart1.dart complete task_1234567890_1
+dart run bin/dart1.dart delete task_1234567890_1
+```
+
+## Lancer les tests
+
+```bash
+dart test
+```
+
+10 tests unitaires couvrent le service, les modèles et la sérialisation JSON.
+
+## Architecture
+
+```
+lib/
+├── cli/cli_runner.dart          # Interface CLI
+├── exceptions/                  # Exceptions personnalisées
+├── interfaces/                  # Identifiable, Completable
+├── models/
+│   ├── task.dart                # Task (abstraite) → StandardTask, UrgentTask
+│   └── priority.dart
+├── repositories/
+│   ├── repository.dart          # Repository<T> générique
+│   └── json_task_repository.dart  # Persistance JSON
+└── services/task_service.dart   # Logique métier
+```
+
+### Concepts Dart utilisés
+
+- **Classes abstraites et héritage** : `Task` → `StandardTask`, `UrgentTask`
+- **Interfaces** : `Identifiable`, `Completable`
+- **Génériques** : `Repository<T extends Identifiable>`
+- **Exceptions personnalisées** : `TaskNotFoundException`, `InvalidTaskException`, etc.
+
+## Licence
+
+MIT
