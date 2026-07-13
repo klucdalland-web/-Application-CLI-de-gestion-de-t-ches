@@ -59,30 +59,91 @@ dart run bin/main.dart delete task_1234567890_1
 dart test
 ```
 
-10 tests unitaires couvrent le service, les modèles et la sérialisation JSON.
+**30+ tests unitaires** répartis par domaine :
+
+| Fichier | Couverture |
+|---------|------------|
+| `test/interfaces_test.dart` | Interfaces `Identifiable` et `Completable` |
+| `test/inheritance_test.dart` | Héritage `Task` → `StandardTask` / `UrgentTask` |
+| `test/repository_test.dart` | Génériques `Repository<T extends Identifiable>` |
+| `test/task_service_test.dart` | Logique métier (CRUD, tri, erreurs) |
+| `test/json_repository_test.dart` | Persistance JSON sur disque |
+| `test/priority_test.dart` | Parsing et validation des priorités |
+| `test/task_test.dart` | Sérialisation et comportement des modèles |
 
 ## Architecture
 
+```mermaid
+flowchart TB
+    CLI[bin/main.dart] --> Runner[CliRunner]
+    Runner --> Service[TaskService]
+    Service --> Repo[Repository Task]
+    Repo --> JSON[JsonTaskRepository]
+    Repo --> Memory[InMemoryRepository T]
+    JSON --> File[(tasks.json)]
+
+    subgraph Models
+        Task[Task abstract]
+        Standard[StandardTask]
+        Urgent[UrgentTask]
+        Tag[Tag]
+        Checklist[ChecklistItem]
+        Task --> Standard
+        Task --> Urgent
+    end
+
+    subgraph Interfaces
+        Identifiable
+        Completable
+    end
+
+    Task -.-> Identifiable
+    Task -.-> Completable
+    Tag -.-> Identifiable
+    Checklist -.-> Identifiable
+    Checklist -.-> Completable
+```
+
 ```
 lib/
-├── cli/cli_runner.dart          # Interface CLI
-├── exceptions/                  # Exceptions personnalisées
-├── interfaces/                  # Identifiable, Completable
+├── cli/cli_runner.dart              # Interface CLI
+├── exceptions/                      # Exceptions personnalisées
+├── interfaces/
+│   ├── identifiable.dart            # Interface Identifiable
+│   └── completable.dart             # Interface Completable
 ├── models/
-│   ├── task.dart                # Task (abstraite) → StandardTask, UrgentTask
-│   └── priority.dart
+│   ├── task.dart                    # Task (abstraite) → StandardTask, UrgentTask
+│   ├── priority.dart
+│   ├── tag.dart                     # Implémente Identifiable (hors hiérarchie Task)
+│   └── checklist_item.dart          # Implémente Identifiable + Completable
 ├── repositories/
-│   ├── repository.dart          # Repository<T> générique
-│   └── json_task_repository.dart  # Persistance JSON
-└── services/task_service.dart   # Logique métier
+│   ├── repository.dart              # Repository<T> générique
+│   ├── in_memory_repository.dart    # Implémentation générique en mémoire
+│   └── json_task_repository.dart    # Persistance JSON
+├── services/task_service.dart       # Logique métier
+└── utils/task_formatter.dart        # Polymorphisme sur Task
 ```
 
 ### Concepts Dart utilisés
 
-- **Classes abstraites et héritage** : `Task` → `StandardTask`, `UrgentTask`
-- **Interfaces** : `Identifiable`, `Completable`
-- **Génériques** : `Repository<T extends Identifiable>`
-- **Exceptions personnalisées** : `TaskNotFoundException`, `InvalidTaskException`, etc.
+- **Classes abstraites et héritage** : `Task` (abstraite) → `StandardTask`, `UrgentTask` avec polymorphisme via `displayLabel`
+- **Interfaces** : `Identifiable` (`Tag`, `ChecklistItem`, `Task`) et `Completable` (`ChecklistItem`, `Task`)
+- **Génériques** : `Repository<T extends Identifiable>` avec `InMemoryRepository<Task>` et `InMemoryRepository<Tag>`
+- **Exceptions personnalisées** : `TaskNotFoundException`, `InvalidTaskException`, `StorageException`, `CliException`
+
+## CI/CD
+
+Un pipeline GitHub Actions (`.github/workflows/ci.yml`) exécute automatiquement :
+
+1. `dart pub get`
+2. `dart analyze --fatal-infos`
+3. `dart test`
+
+## Évolutions possibles
+
+- Support des sous-commandes interactives
+- Filtrage des tâches par statut ou priorité
+- Export CSV des tâches
 
 ## Licence
 

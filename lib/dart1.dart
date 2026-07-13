@@ -4,11 +4,15 @@ export 'cli/cli_runner.dart';
 export 'exceptions/task_exceptions.dart';
 export 'interfaces/completable.dart';
 export 'interfaces/identifiable.dart';
+export 'models/checklist_item.dart';
 export 'models/priority.dart';
+export 'models/tag.dart';
 export 'models/task.dart';
+export 'repositories/in_memory_repository.dart';
 export 'repositories/json_task_repository.dart';
 export 'repositories/repository.dart';
 export 'services/task_service.dart';
+export 'utils/task_formatter.dart';
 
 import 'dart:io';
 
