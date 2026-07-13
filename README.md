@@ -9,7 +9,7 @@ Application en ligne de commande de gestion de tâches écrite en **Dart pur** (
 ## Installation
 
 ```bash
-git clone https://github.com/VOTRE_UTILISATEUR/dart1.git
+git clone git@github.com:klucdalland-web/-Application-CLI-de-gestion-de-t-ches.git
 cd dart1
 dart pub get
 ```
