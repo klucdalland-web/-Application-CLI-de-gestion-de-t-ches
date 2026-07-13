@@ -59,7 +59,7 @@ dart run bin/main.dart delete task_1234567890_1
 dart test
 ```
 
-**30+ tests unitaires** répartis par domaine :
+**35 tests unitaires** répartis par domaine :
 
 | Fichier | Couverture |
 |---------|------------|
